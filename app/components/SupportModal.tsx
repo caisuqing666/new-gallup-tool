@@ -1,19 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import Script from 'next/script';
+import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
 interface SupportModalProps {
   onClose: () => void;
-}
-
-declare global {
-  interface Window {
-    Creem?: {
-      openCheckout: (options: { checkoutUrl: string; locale: string }) => void;
-    };
-  }
 }
 
 export default function SupportModal({ onClose }: SupportModalProps) {
@@ -21,15 +12,9 @@ export default function SupportModal({ onClose }: SupportModalProps) {
   const t = useTranslations('support');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [embedReady, setEmbedReady] = useState(false);
-  const checkoutRequest = useRef<AbortController | null>(null);
 
-  useEffect(() => () => checkoutRequest.current?.abort(), []);
-
-  const handleCheckout = async (hosted = false) => {
-    if (checkoutRequest.current) return;
-    const request = new AbortController();
-    checkoutRequest.current = request;
+  // 发起 Creem 支付（跳转到 Creem 收银台）
+  const handleCheckout = async () => {
     setLoading(true);
     setError('');
     try {
@@ -37,41 +22,22 @@ export default function SupportModal({ onClose }: SupportModalProps) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ locale }),
-        signal: request.signal,
       });
       const data = await res.json();
-      if (request.signal.aborted) return;
-      if (!res.ok || typeof data.url !== 'string' || !data.url) {
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
         setError(t('checkoutFailed'));
-        return;
+        setLoading(false);
       }
-
-      if (hosted || !window.Creem?.openCheckout) {
-        window.location.assign(data.url);
-        return;
-      }
-
-      window.Creem.openCheckout({
-        checkoutUrl: data.url,
-        locale: locale === 'zh' ? 'zh-CN' : 'en-US',
-      });
-      onClose();
     } catch {
-      if (!request.signal.aborted) setError(t('networkError'));
-    } finally {
-      checkoutRequest.current = null;
-      if (!request.signal.aborted) setLoading(false);
+      setError(t('networkError'));
+      setLoading(false);
     }
   };
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <Script
-        src="https://www.creem.io/embed.js"
-        strategy="afterInteractive"
-        onReady={() => setEmbedReady(typeof window.Creem?.openCheckout === 'function')}
-        onError={() => setError(t('embedFailed'))}
-      />
       <div
         role="dialog"
         aria-modal="true"
@@ -100,18 +66,11 @@ export default function SupportModal({ onClose }: SupportModalProps) {
         {error && <p role="alert" className="text-red-500 text-xs mb-3 text-center">{error}</p>}
 
         <button
-          onClick={() => handleCheckout()}
-          disabled={loading || !embedReady}
+          onClick={handleCheckout}
+          disabled={loading}
           className="w-full bg-brand text-white py-3 rounded-xl font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           {loading ? t('openingCheckout') : t('checkout')}
-        </button>
-        <button
-          onClick={() => handleCheckout(true)}
-          disabled={loading}
-          className="w-full mt-3 py-2 text-sm text-text-secondary underline hover:text-brand-dark disabled:opacity-50"
-        >
-          {t('hostedCheckout')}
         </button>
       </div>
     </div>

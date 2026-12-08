@@ -26,6 +26,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: '创建支付失败，请稍后重试' }, { status: 500 });
   }
 
-  const data = await res.json();
-  return NextResponse.json({ url: data.checkout_url });
+  const { checkout_url } = await res.json();
+  if (typeof checkout_url !== 'string' || !URL.canParse(checkout_url)) {
+    return NextResponse.json({ error: '未收到有效的收银台地址' }, { status: 502 });
+  }
+
+  const checkoutUrl = new URL(checkout_url);
+  if (checkoutUrl.protocol !== 'https:') {
+    return NextResponse.json({ error: '未收到有效的收银台地址' }, { status: 502 });
+  }
+  if (locale === 'en' || locale === 'zh') {
+    checkoutUrl.searchParams.set('locale', locale);
+  }
+
+  return NextResponse.json({ url: checkoutUrl.href });
 }
