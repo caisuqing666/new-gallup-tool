@@ -88,7 +88,8 @@ export default function LoadingPage({ selectedStrengths, confusion, onCancel }: 
     .join(locale === 'en' ? ', ' : '、') || tLoading('strengthsFallback');
 
   // 提取困惑关键词（前15个字符）
-  const confusionPreview = confusion.slice(0, 15) + (confusion.length > 15 ? '...' : '');
+  const question = confusion.trim();
+  const confusionPreview = question.slice(0, 15) + (question.length > 15 ? '...' : '');
 
   if (!mounted) {
     return (
@@ -155,9 +156,13 @@ export default function LoadingPage({ selectedStrengths, confusion, onCancel }: 
             className="text-body text-text-secondary leading-relaxed mb-4 sm:mb-6"
           >
             {tLoading('basedOn', { strengths: strengthNames })}
-            <br className="hidden sm:block" />
-            <span className="sm:hidden"> </span>
-            {tLoading('analyzing', { confusion: confusionPreview })}
+            {confusionPreview && (
+              <>
+                <br className="hidden sm:block" />
+                <span className="sm:hidden"> </span>
+                {tLoading('analyzing', { confusion: confusionPreview })}
+              </>
+            )}
           </motion.p>
 
           {/* 进度条 */}

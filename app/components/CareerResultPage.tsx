@@ -50,6 +50,7 @@ function CareerMatchCard({
       {/* 标题栏 */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
+        aria-expanded={isExpanded}
         className="w-full px-6 py-4 flex items-center justify-between hover:bg-white/70 transition-colors"
       >
         <div className="flex items-center gap-4">
@@ -130,7 +131,7 @@ function CareerMatchCard({
 
               {match.nextStep && (
                 <div>
-                  <h4 className="text-sm font-medium text-text-muted mb-2">{tCareer('nextStep')}</h4>
+                  <h4 className="text-sm font-semibold text-text-primary mb-2">{tCareer('nextStep')}</h4>
                   <p className="text-sm text-text-secondary leading-relaxed">{match.nextStep}</p>
                 </div>
               )}
