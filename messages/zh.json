@@ -13,6 +13,30 @@
     "title": "盖洛普优势 · 行动方案生成器",
     "description": "把你的优势，翻译成当下可执行的决策建议"
   },
+  "paywall": {
+    "title": "解锁完整分析",
+    "paymentTerms": "一次性买断，永久使用",
+    "accessTerms": "终身会员 · 无限次使用",
+    "unlock": "立即解锁 →",
+    "openingCheckout": "跳转中...",
+    "alreadyPurchased": "已购买？验证邮箱",
+    "email": "输入购买时的邮箱",
+    "verify": "验证解锁",
+    "verifying": "验证中...",
+    "back": "← 返回",
+    "close": "关闭",
+    "checkoutFailed": "创建支付失败，请重试",
+    "networkError": "网络错误，请重试",
+    "invalidEmail": "请输入有效邮箱",
+    "purchaseNotFound": "该邮箱尚未购买，请先完成支付",
+    "verifyFailed": "验证失败，请重试"
+  },
+  "paymentSuccess": {
+    "title": "支付成功，已永久解锁",
+    "thanks": "感谢你的支持！",
+    "email": "解锁邮箱：",
+    "start": "开始使用"
+  },
   "landing": {
     "brand": "THE HUMANIST ARCHIVE",
     "title": "盖洛普优势",
@@ -277,6 +301,7 @@
     "topMatches": "最佳匹配职业 TOP{count}",
     "matchScore": "{score}% 匹配",
     "strengthUsage": "你的优势如何发挥作用",
+    "nextStep": "可以试试",
     "watchOut": "需要注意",
     "generalAdvice": "通用职业建议",
     "coreStrength": "💡 核心优势",

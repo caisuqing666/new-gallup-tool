@@ -3,10 +3,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CareerMatchResult } from '@/lib/types';
-import { DOMAIN_COLORS } from '@/lib/gallup-strengths';
+import { DOMAIN_COLORS, getStrengthName, isValidStrengthId } from '@/lib/gallup-strengths';
 import Toast, { type ToastType } from './Toast';
 import { exportToImage } from '@/lib/export';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface CareerResultPageProps {
   careerData: CareerMatchResult;
@@ -25,6 +25,7 @@ function CareerMatchCard({
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const tCareer = useTranslations('careerResultPage');
+  const locale = useLocale() === 'en' ? 'en' : 'zh';
 
   // 根据匹配分数获取颜色
   const getScoreColor = (score: number) => {
@@ -113,7 +114,9 @@ function CareerMatchCard({
                         />
                         <div className="flex-1">
                           <p className="text-sm font-medium text-text-primary mb-1">
-                            {item.strengthId}
+                            {isValidStrengthId(item.strengthId)
+                              ? getStrengthName(item.strengthId, locale)
+                              : item.strengthId}
                           </p>
                           <p className="text-sm text-text-secondary">
                             {item.usage}
@@ -122,6 +125,13 @@ function CareerMatchCard({
                       </div>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {match.nextStep && (
+                <div>
+                  <h4 className="text-sm font-medium text-text-muted mb-2">{tCareer('nextStep')}</h4>
+                  <p className="text-sm text-text-secondary leading-relaxed">{match.nextStep}</p>
                 </div>
               )}
 

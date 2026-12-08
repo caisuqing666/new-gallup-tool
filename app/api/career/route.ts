@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     const startTime = Date.now();
     const strengthIds = strengths as StrengthId[];
 
-    const result = await generateCareerMatch(strengthIds);
+    const result = await generateCareerMatch(strengthIds, locale);
 
     return NextResponse.json({
       success: true,

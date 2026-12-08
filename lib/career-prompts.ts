@@ -2,9 +2,10 @@
 // 基于用户的 TOP5 优势，生成个性化的职业匹配建议
 
 import { StrengthId } from './types';
-import { getStrengthById, DOMAIN_NAMES } from './gallup-strengths';
+import { getStrengthById, getStrengthName, isValidStrengthId, DOMAIN_NAMES } from './gallup-strengths';
 import { getStrengthProfile } from './strength-profiles';
 import { CareerMatchResult } from './types';
+import type { Locale } from '@/i18n/config';
 
 export interface CareerPromptResult {
   systemPrompt: string;
@@ -37,7 +38,30 @@ function buildStrengthDescription(strengths: StrengthId[]): string {
 /**
  * 构建职业匹配 Prompt
  */
-export function buildCareerMatchPrompt(strengths: StrengthId[]): CareerPromptResult {
+export function buildCareerMatchPrompt(
+  strengths: StrengthId[],
+  locale: Locale = 'zh'
+): CareerPromptResult {
+  if (locale === 'en') {
+    const strengthList = strengths
+      .map((id, index) => `${index + 1}. ${getStrengthName(id, 'en')} (${id})`)
+      .join('\n');
+
+    return {
+      systemPrompt: 'Help the reader explore work where they can use their CliftonStrengths themes. Write all reader-facing text in plain English. Treat each role as an option to explore and explain the day-to-day tasks that could suit the reader. Return only valid JSON.',
+      userPrompt: `These are the reader's strengths in report order:
+${strengthList}
+
+Return three entries in topMatches. Each entry must have a unique careerId, careerName,
+an integer matchScore from 0 to 100 for relative ranking, a matchReason naming the reader's
+strengths, and strengthUsage with 2 or 3 objects containing strengthId (one of the IDs
+above) and usage (a specific task). Include watchOut (a challenge to pay attention to)
+and nextStep (one small task the reader can try this week to see how the work feels).
+Also return generalAdvice with coreStrengthToUse, energyManagement, and growthDirection.
+Use JSON keys exactly as written. Write all descriptions and role names in English.`,
+    };
+  }
+
   const strengthDescription = buildStrengthDescription(strengths);
 
   const systemPrompt = `你是一位盖洛普认证优势教练，专注于帮助用户将天赋优势转化为职业发展方向。
@@ -122,7 +146,7 @@ export function parseCareerMatchResponse(content: string): CareerMatchResult {
 /**
  * 验证职业匹配结果
  */
-export function isValidCareerMatchResult(result: CareerMatchResult): boolean {
+export function isValidCareerMatchResult(result: CareerMatchResult, locale: Locale = 'zh'): boolean {
   if (!result.topMatches || result.topMatches.length < 1) return false;
   if (!result.generalAdvice) return false;
   if (!result.generalAdvice.coreStrengthToUse) return false;
@@ -131,7 +155,32 @@ export function isValidCareerMatchResult(result: CareerMatchResult): boolean {
 
   for (const match of result.topMatches) {
     if (!match.careerName || !match.matchReason) return false;
-    if (!match.strengthUsage || match.strengthUsage.length === 0) return false;
+    if (!Array.isArray(match.strengthUsage) || match.strengthUsage.length === 0) return false;
+  }
+
+  if (locale === 'en') {
+    if (result.topMatches.length !== 3) return false;
+    const ids = new Set(result.topMatches.map(match => match.careerId));
+    if (ids.size !== 3 || !result.topMatches.every(match =>
+      typeof match.careerId === 'string' && match.careerId.trim() &&
+      Number.isInteger(match.matchScore) && match.matchScore >= 0 && match.matchScore <= 100 &&
+      match.strengthUsage.every(item => isValidStrengthId(item?.strengthId))
+    )) return false;
+    const allCopy = [
+      result.generalAdvice.coreStrengthToUse,
+      result.generalAdvice.energyManagement,
+      result.generalAdvice.growthDirection,
+      ...result.topMatches.flatMap(match => [
+        match.careerName,
+        match.matchReason,
+        match.watchOut,
+        match.nextStep,
+        ...match.strengthUsage.map(item => item.usage),
+      ]),
+    ];
+    return allCopy.every(value =>
+      typeof value === 'string' && /[a-z]/i.test(value) && !/\p{Script=Han}/u.test(value)
+    );
   }
 
   return true;

@@ -5,6 +5,7 @@ import type { CareerMatchResult, StrengthId } from '@/lib/types';
 import { buildCareerMatchPrompt, parseCareerMatchResponse, isValidCareerMatchResult } from '@/lib/career-prompts';
 import { createCareerAIContext, AIProviderType } from '@/lib/ai-context';
 import { callAIProvider } from '@/lib/ai-http';
+import type { Locale } from '@/i18n/config';
 
 type AIProvider = AIProviderType;
 
@@ -75,9 +76,10 @@ function getAIConfig(provider: AIProvider): AIConfig {
 
 async function generateCareerWithAI(
   strengths: StrengthId[],
-  provider: AIProvider
+  provider: AIProvider,
+  locale: Locale
 ): Promise<CareerMatchResult> {
-  const { systemPrompt, userPrompt } = buildCareerMatchPrompt(strengths);
+  const { systemPrompt, userPrompt } = buildCareerMatchPrompt(strengths, locale);
   const config = getAIConfig(provider);
   const aiContext = createCareerAIContext();
 
@@ -100,7 +102,8 @@ export interface CareerServiceResult {
 }
 
 export async function generateCareerMatch(
-  strengths: StrengthId[]
+  strengths: StrengthId[],
+  locale: Locale = 'zh'
 ): Promise<CareerServiceResult> {
   const config = validateConfig();
   const aiEnabled = config.config.aiEnabled && config.valid;
@@ -131,9 +134,9 @@ export async function generateCareerMatch(
         strengths: strengthIds.join(', '),
       });
 
-      const careerData = await generateCareerWithAI(strengthIds, provider);
+      const careerData = await generateCareerWithAI(strengthIds, provider, locale);
 
-      if (!isValidCareerMatchResult(careerData)) {
+      if (!isValidCareerMatchResult(careerData, locale)) {
         throw new Error('职业匹配结果未通过校验');
       }
 
@@ -147,7 +150,7 @@ export async function generateCareerMatch(
   }
 
   console.info('📝 使用 Mock 数据生成职业匹配结果');
-  const careerData = generateMockCareerResult(strengths);
+  const careerData = generateMockCareerResult(strengths, locale);
   if (!isValidCareerResultData(careerData)) {
     throw new Error('职业匹配结果未通过 schema 校验');
   }

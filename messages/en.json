@@ -13,6 +13,36 @@
     "title": "Gallup Strengths · Action Plan Generator",
     "description": "Transform your strengths into actionable decision guidance"
   },
+  "paywall": {
+    "title": "Unlock your full analysis",
+    "paymentTerms": "One-time payment. No subscription.",
+    "accessTerms": "Lifetime access with unlimited use",
+    "unlock": "Unlock now",
+    "openingCheckout": "Opening checkout…",
+    "alreadyPurchased": "Already purchased? Verify your email",
+    "email": "Email used at checkout",
+    "verify": "Verify purchase",
+    "verifying": "Verifying…",
+    "back": "Back",
+    "close": "Close",
+    "checkoutFailed": "Could not open checkout. Please try again.",
+    "networkError": "Network error. Please try again.",
+    "invalidEmail": "Enter a valid email address.",
+    "purchaseNotFound": "We couldn't find a purchase for this email.",
+    "verifyFailed": "Could not verify your purchase. Please try again."
+  },
+  "paymentSuccess": {
+    "title": "Payment successful. Your access is unlocked.",
+    "thanks": "Thanks for your support!",
+    "email": "Purchase email",
+    "start": "Start exploring"
+  },
+  "careerSample": {
+    "title": "See a sample career result",
+    "intro": "Example from a fictional Top 5. Your result uses the strengths you select.",
+    "role": "Explore project coordination",
+    "reason": "Focus can help you set priorities. Arranger and Responsibility can help you coordinate people and follow through."
+  },
   "landing": {
     "brand": "THE HUMANIST ARCHIVE",
     "title": "Gallup Strengths",
@@ -37,7 +67,7 @@
       },
       "careerMatch": {
         "title": "I want to find suitable career paths",
-        "subtitle": "Enter your TOP 5 to discover matching careers"
+        "subtitle": "Use your top strengths to explore roles and try a small next step"
       },
       "breakthrough": {
         "title": "I'm facing a specific challenge",
@@ -272,11 +302,12 @@
     }
   },
   "careerResultPage": {
-    "title": "Career match analysis",
-    "subtitle": "Based on your Top 5 strengths",
-    "topMatches": "Top matches TOP{count}",
-    "matchScore": "{score}% match",
+    "title": "Career directions to explore",
+    "subtitle": "Based on the strengths you selected",
+    "topMatches": "{count, plural, one {# direction to explore} other {# directions to explore}}",
+    "matchScore": "Match score {score}/100",
     "strengthUsage": "How your strengths help",
+    "nextStep": "Try this",
     "watchOut": "Watch out",
     "generalAdvice": "General career advice",
     "coreStrength": "Core strength",

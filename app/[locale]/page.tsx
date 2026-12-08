@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { useParams } from 'next/navigation';
+import { useLocale } from 'next-intl';
+import type { Locale } from '@/i18n/config';
 import LandingPage from '../components/LandingPage';
 import PathSelectionPage from '../components/PathSelectionPage';
 import ScenarioPage from '../components/ScenarioPage';
@@ -24,8 +25,7 @@ import { generateMockReportResult } from '@/lib/mock-report';
 import { addHistory } from '@/lib/history';
 
 export default function Home() {
-  const params = useParams();
-  const locale = (params.locale as string) || 'zh';
+  const locale: Locale = useLocale() === 'en' ? 'en' : 'zh';
   const { state, actions } = useStepMachine();
   const [mounted, setMounted] = useState(false);
   const [showPaywall, setShowPaywall] = useState(false);
@@ -151,7 +151,7 @@ export default function Home() {
 
           // 根据路径使用不同的 mock 数据
           if (state.path === 'career-match') {
-            const mockData = generateMockCareerResult(state.formData.strengths);
+            const mockData = generateMockCareerResult(state.formData.strengths, locale);
             actions.careerSuccess(mockData, true);
           } else if (state.path === 'strength-guide') {
             const mockData = generateMockGuideResult(state.formData.strengths);
