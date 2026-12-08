@@ -7,6 +7,8 @@ import { getStrengthProfile } from './strength-profiles';
 import { CareerMatchResult } from './types';
 import type { Locale } from '@/i18n/config';
 
+const hanText = new RegExp('\\p{Script=Han}', 'u');
+
 export interface CareerPromptResult {
   systemPrompt: string;
   userPrompt: string;
@@ -179,7 +181,7 @@ export function isValidCareerMatchResult(result: CareerMatchResult, locale: Loca
       ]),
     ];
     return allCopy.every(value =>
-      typeof value === 'string' && /[a-z]/i.test(value) && !/\p{Script=Han}/u.test(value)
+      typeof value === 'string' && /[a-z]/i.test(value) && !hanText.test(value)
     );
   }
 
