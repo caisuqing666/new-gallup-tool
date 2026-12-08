@@ -23,7 +23,7 @@
     "checkoutFailed": "创建支付失败，请重试",
     "networkError": "网络错误，请重试"
   },
-  "paymentSuccess": {
+  "paymentReturn": {
     "title": "回到盖洛普优势工具",
     "description": "你可以继续探索，免费生成完整报告。",
     "start": "开始使用"

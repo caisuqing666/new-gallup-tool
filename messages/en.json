@@ -23,7 +23,7 @@
     "checkoutFailed": "Could not open checkout. Please try again.",
     "networkError": "Network error. Please try again."
   },
-  "paymentSuccess": {
+  "paymentReturn": {
     "title": "Back to Gallup Strengths",
     "description": "You can keep exploring and generate your full report for free.",
     "start": "Start exploring"

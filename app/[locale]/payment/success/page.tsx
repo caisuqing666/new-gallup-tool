@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 
-export default function PaymentSuccessPage() {
+export default function PaymentReturnPage() {
   const locale = useLocale();
-  const t = useTranslations('paymentSuccess');
+  const t = useTranslations('paymentReturn');
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-bg-primary">
