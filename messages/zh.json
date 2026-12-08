@@ -18,6 +18,8 @@
     "description": "所有功能均可免费使用。你也可以自愿付费支持这个工具。",
     "paymentTerms": "一次性付款，无订阅",
     "checkout": "前往付款",
+    "hostedCheckout": "在 Creem 打开，使用 Apple Pay",
+    "embedFailed": "这里暂时无法加载收银台，你仍可直接打开 Creem。",
     "openingCheckout": "跳转中...",
     "close": "关闭",
     "checkoutFailed": "创建支付失败，请重试",

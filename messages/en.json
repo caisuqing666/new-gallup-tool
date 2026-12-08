@@ -18,6 +18,8 @@
     "description": "All features are free. You can make an optional payment to support the tool.",
     "paymentTerms": "One-time payment. No subscription.",
     "checkout": "Continue to checkout",
+    "hostedCheckout": "Open Creem directly for Apple Pay",
+    "embedFailed": "Could not load the checkout here. You can still open Creem directly.",
     "openingCheckout": "Opening checkout…",
     "close": "Close",
     "checkoutFailed": "Could not open checkout. Please try again.",
