@@ -1,19 +1,64 @@
 // 职业匹配 Mock 数据生成器
 // 基于用户选择的 TOP5 优势，生成职业匹配分析
 
-import { StrengthId } from './gallup-strengths';
+import { getStrengthName, type StrengthId } from './gallup-strengths';
 import { CareerMatchResult } from './types';
 import { getTopCareerMatches, getBestMatchByCategory } from './career-matcher';
 import { getCategoryName } from './career-data';
+import { englishCareerCopy, englishStrengthUsage } from './career-data.en';
+import type { Locale } from '@/i18n/config';
 
 /**
  * 生成职业匹配 Mock 数据
  * @param strengthIds 用户选择的 TOP5 优势 ID 列表
  * @returns 职业匹配结果
  */
-export function generateMockCareerResult(strengthIds: string[]): CareerMatchResult {
+export function generateMockCareerResult(
+  strengthIds: string[],
+  locale: Locale = 'zh'
+): CareerMatchResult {
   // 使用匹配算法计算 TOP 匹配
   const topMatches = getTopCareerMatches(strengthIds as StrengthId[], 3);
+
+  if (locale === 'en') {
+    const topMatchesInEnglish = topMatches.flatMap(match => {
+      const copy = englishCareerCopy[match.career.id];
+      if (!copy) return [];
+
+      const strengths = match.matchedStrengths.map(id => getStrengthName(id, 'en'));
+      return [{
+        careerId: match.career.id,
+        careerName: copy.name,
+        matchScore: match.matchScore,
+        matchReason: strengths.length
+          ? `This role offers opportunities to use your ${strengths.join(', ')} strengths.`
+          : 'The work may draw on related strengths. Try a task from the role to see how it feels.',
+        strengthUsage: match.matchedStrengths.map(strengthId => ({
+          strengthId,
+          usage: englishStrengthUsage[strengthId],
+        })),
+        watchOut: copy.watchOut,
+        nextStep: copy.nextStep,
+      }];
+    });
+
+    return {
+      topMatches: topMatchesInEnglish.length ? topMatchesInEnglish : [{
+        careerId: 'general',
+        careerName: 'Explore a task you enjoy',
+        matchScore: 50,
+        matchReason: 'Start with work you already find rewarding and look for roles that involve similar tasks.',
+        strengthUsage: [],
+        watchOut: 'Job titles can hide large differences in day-to-day work. Ask what a typical week looks like.',
+        nextStep: 'Write down two recent tasks that felt natural. Look for their equivalents in three job descriptions.',
+      }],
+      generalAdvice: {
+        coreStrengthToUse: 'Look for tasks where your strongest themes show up in work you already do well.',
+        energyManagement: 'Notice which tasks leave you energized and which ones take sustained effort.',
+        growthDirection: 'Try a small task from one role and talk to someone who does it before making a career move.',
+      },
+    };
+  }
 
   // 如果匹配结果不足 3 个，返回基础建议
   if (topMatches.length < 3) {

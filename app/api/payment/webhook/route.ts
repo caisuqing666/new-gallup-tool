@@ -2,21 +2,18 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import crypto from 'crypto';
 
-// Creem webhook 不需要 body parser，需要原始 body 验证签名
 export async function POST(req: NextRequest) {
-  const body = await req.text();
-
-  // 签名验证（有 webhook secret 时启用）
   const webhookSecret = process.env.CREEM_WEBHOOK_SECRET;
-  if (webhookSecret) {
-    const signature = req.headers.get('creem-signature') || req.headers.get('x-creem-signature') || '';
-    const expected = crypto
-      .createHmac('sha256', webhookSecret)
-      .update(body)
-      .digest('hex');
-    if (signature !== expected) {
-      return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
-    }
+  if (!webhookSecret) {
+    console.error('Creem webhook secret is not configured');
+    return NextResponse.json({ error: 'Webhook unavailable' }, { status: 503 });
+  }
+
+  const body = await req.text();
+  const signature = Buffer.from(req.headers.get('creem-signature') || req.headers.get('x-creem-signature') || '');
+  const expected = Buffer.from(crypto.createHmac('sha256', webhookSecret).update(body).digest('hex'));
+  if (signature.length !== expected.length || !crypto.timingSafeEqual(signature, expected)) {
+    return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
   }
 
   let event: Record<string, unknown>;
@@ -25,8 +22,11 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
   }
+  if (!event || typeof event !== 'object' || Array.isArray(event)) {
+    return NextResponse.json({ error: 'Invalid event' }, { status: 400 });
+  }
 
-  // Creem 支付成功事件
+  // 保存自愿支持的付款记录。报告访问不依赖这张表。
   const eventType = event.eventType as string;
   if (eventType === 'checkout.completed' || eventType === 'payment.succeeded') {
     const obj = (event.object || event.data) as Record<string, unknown>;
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'DB error' }, { status: 500 });
       }
 
-      console.log(`✅ 支付成功，已解锁: ${email}`);
+      console.info('Creem support payment recorded');
     }
   }
 

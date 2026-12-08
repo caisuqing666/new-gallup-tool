@@ -3,7 +3,8 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { ALL_STRENGTHS, DOMAIN_COLORS, StrengthId, StrengthDomain } from '@/lib/gallup-strengths';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { englishCareerCopy } from '@/lib/career-data.en';
 
 interface StrengthsPageProps {
   selectedStrengths: StrengthId[];
@@ -29,6 +30,9 @@ export default function StrengthsPage({
   const tStrengthsPage = useTranslations('strengthsPage');
   const tStrengths = useTranslations('strengths');
   const tDomains = useTranslations('domains');
+  const t = useTranslations();
+  const locale = useLocale();
+  const sample = englishCareerCopy['project-manager'];
 
   // 根据路径获取按钮文本
   const getButtonText = () => {
@@ -279,6 +283,18 @@ export default function StrengthsPage({
         <p className="text-center text-status-success font-medium text-body-lg mb-6">
           {tStrengthsPage('completed')}
         </p>
+      )}
+
+      {path === 'career-match' && locale === 'en' && sample && (
+        <details className="mx-auto mb-4 max-w-2xl rounded-xl border border-border-light bg-white/70 px-4 py-3">
+          <summary className="cursor-pointer font-medium text-text-primary">{t('careerSample.title')}</summary>
+          <div className="mt-3 space-y-2 text-sm leading-relaxed text-text-secondary">
+            <p>{t('careerSample.intro')}</p>
+            <h2 className="font-semibold text-text-primary">{t('careerSample.role')}</h2>
+            <p>{t('careerSample.reason')}</p>
+            <p>{sample.nextStep}</p>
+          </div>
+        </details>
       )}
 
       {/* 底部操作区 */}

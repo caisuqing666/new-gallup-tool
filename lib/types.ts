@@ -481,6 +481,7 @@ export interface CareerMatchResult {
       usage: string;
     }>;
     watchOut: string;
+    nextStep?: string;
   }>;
   /** 通用职业建议 */
   generalAdvice: {
