@@ -13,28 +13,19 @@
     "title": "盖洛普优势 · 行动方案生成器",
     "description": "把你的优势，翻译成当下可执行的决策建议"
   },
-  "paywall": {
-    "title": "解锁完整分析",
-    "paymentTerms": "一次性买断，永久使用",
-    "accessTerms": "终身会员 · 无限次使用",
-    "unlock": "立即解锁 →",
+  "support": {
+    "title": "支持这个工具",
+    "description": "所有功能均可免费使用。你也可以自愿付费支持这个工具。",
+    "paymentTerms": "一次性付款，无订阅",
+    "checkout": "前往付款",
     "openingCheckout": "跳转中...",
-    "alreadyPurchased": "已购买？验证邮箱",
-    "email": "输入购买时的邮箱",
-    "verify": "验证解锁",
-    "verifying": "验证中...",
-    "back": "← 返回",
     "close": "关闭",
     "checkoutFailed": "创建支付失败，请重试",
-    "networkError": "网络错误，请重试",
-    "invalidEmail": "请输入有效邮箱",
-    "purchaseNotFound": "该邮箱尚未购买，请先完成支付",
-    "verifyFailed": "验证失败，请重试"
+    "networkError": "网络错误，请重试"
   },
   "paymentSuccess": {
-    "title": "支付成功，已永久解锁",
-    "thanks": "感谢你的支持！",
-    "email": "解锁邮箱：",
+    "title": "回到盖洛普优势工具",
+    "description": "你可以继续探索，免费生成完整报告。",
     "start": "开始使用"
   },
   "landing": {
@@ -43,7 +34,8 @@
     "subtitle": "行动方案生成器",
     "description": "以温润的洞察，将你的天赋解码为<highlight>精准可执行</highlight>的决策锦囊",
     "cta": "开始探索",
-    "payCta": "解锁清晰",
+    "payCta": "支持这个工具",
+    "supportNote": "自愿一次性付款",
     "stats": {
       "strengths": "项优势",
       "ai": "智能驱动",

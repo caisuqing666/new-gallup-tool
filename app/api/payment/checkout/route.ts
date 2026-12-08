@@ -8,7 +8,6 @@ export async function POST(request: NextRequest) {
     ? `/${locale}/payment/success`
     : '/payment/success';
 
-  // {CUSTOMER_EMAIL} 是 Creem 模板变量，支付后自动替换为用户真实邮箱
   const res = await fetch('https://api.creem.io/v1/checkouts', {
     method: 'POST',
     headers: {
@@ -17,7 +16,7 @@ export async function POST(request: NextRequest) {
     },
     body: JSON.stringify({
       product_id: process.env.CREEM_PRODUCT_ID,
-      success_url: `${appUrl}${successPath}?email={CUSTOMER_EMAIL}`,
+      success_url: `${appUrl}${successPath}`,
     }),
   });
 

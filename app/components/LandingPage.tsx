@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import LanguageSwitcher from './LanguageSwitcher';
+import SupportModal from './SupportModal';
 
 interface LandingPageProps {
   onStart: () => void;
@@ -13,6 +14,7 @@ interface LandingPageProps {
 export default function LandingPage({ onStart }: LandingPageProps) {
   const t = useTranslations('landing');
   const [mounted, setMounted] = useState(false);
+  const [showSupport, setShowSupport] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -115,11 +117,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                onClick={async () => {
-                  const res = await fetch('/api/payment/checkout', { method: 'POST' });
-                  const data = await res.json();
-                  if (data.url) window.location.href = data.url;
-                }}
+                onClick={() => setShowSupport(true)}
                 className="bg-brand hover:bg-brand-dark text-white px-7 h-12 inline-flex items-center justify-center rounded-lg text-lg font-medium transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-glow gap-3"
               >
                 <span>{t('payCta')}</span>
@@ -128,8 +126,9 @@ export default function LandingPage({ onStart }: LandingPageProps) {
                 </span>
               </motion.button>
               <span className="text-[11px] text-text-tertiary tracking-wide">
-                One-time payment. No subscription.
+                {t('supportNote')}
               </span>
+              {showSupport && <SupportModal onClose={() => setShowSupport(false)} />}
             </div>
           </div>
 

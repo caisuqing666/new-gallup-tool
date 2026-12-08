@@ -13,28 +13,19 @@
     "title": "Gallup Strengths · Action Plan Generator",
     "description": "Transform your strengths into actionable decision guidance"
   },
-  "paywall": {
-    "title": "Unlock your full analysis",
+  "support": {
+    "title": "Support this tool",
+    "description": "All features are free. You can make an optional payment to support the tool.",
     "paymentTerms": "One-time payment. No subscription.",
-    "accessTerms": "Lifetime access with unlimited use",
-    "unlock": "Unlock now",
+    "checkout": "Continue to checkout",
     "openingCheckout": "Opening checkout…",
-    "alreadyPurchased": "Already purchased? Verify your email",
-    "email": "Email used at checkout",
-    "verify": "Verify purchase",
-    "verifying": "Verifying…",
-    "back": "Back",
     "close": "Close",
     "checkoutFailed": "Could not open checkout. Please try again.",
-    "networkError": "Network error. Please try again.",
-    "invalidEmail": "Enter a valid email address.",
-    "purchaseNotFound": "We couldn't find a purchase for this email.",
-    "verifyFailed": "Could not verify your purchase. Please try again."
+    "networkError": "Network error. Please try again."
   },
   "paymentSuccess": {
-    "title": "Payment successful. Your access is unlocked.",
-    "thanks": "Thanks for your support!",
-    "email": "Purchase email",
+    "title": "Back to Gallup Strengths",
+    "description": "You can keep exploring and generate your full report for free.",
     "start": "Start exploring"
   },
   "careerSample": {
@@ -49,7 +40,8 @@
     "subtitle": "Action Plan Generator",
     "description": "With warm insight, decode your talents into <highlight>precise and actionable</highlight> decision tips",
     "cta": "Start Exploring",
-    "payCta": "Unlock clarity",
+    "payCta": "Support this tool",
+    "supportNote": "Optional one-time payment",
     "stats": {
       "strengths": "Strengths",
       "ai": "AI Powered",

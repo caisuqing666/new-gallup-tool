@@ -14,7 +14,6 @@ import GuideResultPage from '../components/GuideResultPage';
 import CareerResultPage from '../components/CareerResultPage';
 import OcrUploadWithTesseract from '../components/OcrUploadWithTesseract';
 import ReportResultPlaceholder from '../components/ReportResultPlaceholder';
-import PaywallModal from '../components/PaywallModal';
 import { useStepMachine } from '../hooks/useStepMachine';
 import { GallupResult } from '@/lib/types';
 import { ALL_STRENGTHS } from '@/lib/gallup-strengths';
@@ -28,28 +27,11 @@ export default function Home() {
   const locale: Locale = useLocale() === 'en' ? 'en' : 'zh';
   const { state, actions } = useStepMachine();
   const [mounted, setMounted] = useState(false);
-  const [showPaywall, setShowPaywall] = useState(false);
-  const [isPaid, setIsPaid] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   // 确保 hydration 匹配
   useEffect(() => {
     setMounted(true);
-    // 从 localStorage 恢复付费状态
-    const storedEmail = localStorage.getItem('gallup_user_email');
-    const storedPaid = localStorage.getItem('gallup_paid');
-    if (storedEmail && storedPaid === 'true') {
-      // 二次验证后端确认
-      fetch(`/api/payment/verify?email=${encodeURIComponent(storedEmail)}`)
-        .then((r) => r.json())
-        .then((data) => {
-          if (data.paid) setIsPaid(true);
-          else {
-            localStorage.removeItem('gallup_paid');
-          }
-        })
-        .catch(() => {});
-    }
   }, []);
 
   // 取消生成
@@ -63,13 +45,6 @@ export default function Home() {
   // 提交表单，生成方案
   useEffect(() => {
     if (state.step === 'loading' && !state.resultData && !state.guideData) {
-      // 付费检查：未付费则弹出付费墙，回退到上一步
-      if (!isPaid) {
-        actions.back();
-        setShowPaywall(true);
-        return;
-      }
-
       // 创建新的 AbortController
       abortControllerRef.current = new AbortController();
 
@@ -170,7 +145,7 @@ export default function Home() {
       generateResult();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.step, state.path, isPaid]);
+  }, [state.step, state.path, locale]);
 
   const handleSave = (savedData: GallupResult) => {
     console.log('用户保存了方案:', {
@@ -395,18 +370,5 @@ export default function Home() {
       pageContent = <LandingPage onStart={actions.start} />;
   }
 
-  return (
-    <>
-      {pageContent}
-      {showPaywall && (
-        <PaywallModal
-          onSuccess={(email) => {
-            setIsPaid(true);
-            setShowPaywall(false);
-          }}
-          onClose={() => setShowPaywall(false)}
-        />
-      )}
-    </>
-  );
+  return pageContent;
 }
